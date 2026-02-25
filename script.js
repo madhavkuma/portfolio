@@ -15,6 +15,10 @@ window.addEventListener("scroll", () => {
   }
 });
 
+
+function downloadResume() {
+    window.open("Resume.pdf", "_blank");
+}
 // ===============================
 // ACTIVE LINK ON SCROLL
 // ===============================
@@ -268,4 +272,5 @@ if (footer) {
   footer.style.transition = "all 0.8s cubic-bezier(0.16,1,0.3,1)";
   footerObserver.observe(footer);
 }
+
 
