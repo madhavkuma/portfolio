@@ -1,0 +1,50 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubnetLab | IPv4 planner</title>
+<style>
+*{box-sizing:border-box}body{margin:8vh auto;padding:0 5%;max-width:910px;background:#0a1727;color:#eff7ff;font:16px system-ui}
+header{color:#65e5c2;font:bold 15px monospace;letter-spacing:2px}h1{font-size:clamp(32px,6vw,56px);letter-spacing:-2px;margin:32px 0 20px}
+form,section,#bits{display:flex;gap:10px;flex-wrap:wrap}
+input,button,article{padding:18px;border:1px solid #324961;border-radius:12px;background:#13253a;color:inherit;font:18px monospace}
+input{flex:1;min-width:0}button{background:#65e5c2;color:#092437;font:bold 16px system-ui;cursor:pointer}
+article{flex:1 1 215px}small,p,label{display:block;color:#acc1d9;font:15px system-ui;margin-bottom:10px}
+#bits{flex-wrap:nowrap;gap:3px;margin-top:28px}i{flex:1;height:28px;border-radius:3px;background:#839bff}i:nth-child(8n){margin-right:6px}
+#error{color:#ffaf98}footer{margin:36px 0;color:#acc1d9}
+</style>
+<header>▦ SUBNETLAB / IPv4</header><h1>Plan a subnet</h1>
+<label for="cidr">IPv4 address and prefix length</label>
+<form><input id="cidr" value="192.168.1.42/26" required maxlength="18"><button>Calculate</button></form>
+<p id="error" role="alert"></p>
+<main aria-live="polite" hidden><section></section><div id="bits" aria-hidden="true"></div><p id="legend"></p></main>
+<footer>/31 assumes a point-to-point link. /32 identifies one address.</footer>
+<script>
+const get = selector => document.querySelector(selector)
+async function calculate(event){
+  event?.preventDefault()
+  get('main').hidden=true
+  get('#error').textContent=''
+  get('button').disabled=true
+  try{
+    const result=await fetch('/api/subnet?cidr='+encodeURIComponent(get('#cidr').value))
+    const data=await result.json()
+    if(!result.ok) throw Error(data.error)
+    get('section').replaceChildren()
+    for(const [key,label] of Object.entries({network:'Network',mask:'Subnet mask',broadcast:'Broadcast',first:'First usable',last:'Last usable',hosts:'Usable addresses'})){
+      const card=document.createElement('article')
+      const title=document.createElement('small')
+      title.textContent=label
+      card.append(title,data[key].toLocaleString('en-US'))
+      get('section').append(card)
+    }
+    get('#bits').replaceChildren(...Array.from({length:32},(_,i)=>{
+      const bit=document.createElement('i')
+      if(i<data.prefix) bit.style.background='#65e5c2'
+      return bit
+    }))
+    get('#legend').textContent=data.prefix+' network bits (green) / '+(32-data.prefix)+' host bits (blue)'
+    get('main').hidden=false
+  }catch(e){get('#error').textContent=e.message}
+  finally{get('button').disabled=false}
+}
+get('form').onsubmit=calculate
+calculate()
+</script></html>

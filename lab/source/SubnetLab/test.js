@@ -1,0 +1,8 @@
+﻿const check=require('node:assert/strict')
+const subnet=require('./server')
+check.deepEqual(subnet('192.168.1.42/26'),{network:'192.168.1.0/26',mask:'255.255.255.192',broadcast:'192.168.1.63',first:'192.168.1.1',last:'192.168.1.62',hosts:62,prefix:26})
+check.equal(subnet('1.2.3.4/0').hosts,4294967294)
+check.equal(subnet('10.0.0.1/31').hosts,2)
+check.equal(subnet('255.255.255.255/32').last,'255.255.255.255')
+for(const bad of ['256.1.1.1/24','10.1.2.3/33','abc','01.2.3.4/8']) check.throws(()=>subnet(bad))
+console.log('8 checks passed')
