@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://madhavkuma.github.io/portfolio/img.jpeg">
 <meta property="og:description" content="Explore my web development and IT support projects with interactive demos and source code.">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="script.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="script.js?v=4"></script>
 </head>
 <body id="home">
 <header><div class="wrap bar">
@@ -38,33 +38,162 @@
 <section id="skills" class="wrap"><small>02 / Skills</small><h2>My toolkit</h2><div class="grid skills">
 <article><strong aria-hidden="true">&lt;/&gt;</strong><h3>Frontend</h3><p>HTML5 · CSS3 · JavaScript<br>React · React Router · Bootstrap</p></article><article><strong aria-hidden="true">{ }</strong><h3>Backend</h3><p>Node.js · Express<br>MongoDB · REST APIs</p></article><article><strong aria-hidden="true">⌘</strong><h3>Systems & tools</h3><p>Git · GitHub · Windows · Linux<br>TCP/IP · DNS · IPv4 subnetting</p></article>
 </div></section>
-<section id="projects" class="wrap"><small>03 / Projects</small><h2>Selected work</h2><div class="grid projects">
-  <article class="project featured" id="divya-puja">
-    <img loading="lazy" src="divya-puja.jpg" alt="Divya Puja homepage with puja and Pandit Ji booking options">
+<section id="projects" class="wrap" aria-labelledby="work-title">
+  <div class="work-heading">
     <div>
-      <small>Featured project</small>
-      <h3>Divya Puja App</h3>
-      <p>Find a puja by location and budget, check a Pandit Ji’s availability and book an online consultation or home visit in English or Hindi.</p>
-      <div class="tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JavaScript</span></div>
-      <div class="project-links">
-        <a href="https://divya-puja.onrender.com/" target="_blank" rel="noopener noreferrer">Open live app ↗</a>
-        <span class="credit">Private repository</span>
-      </div>
+      <small>03 / Projects</small>
+      <h2 id="work-title">Selected work<span>.</span></h2>
     </div>
-  </article>
-  <article class="project featured" id="sangam-jha-institute">
-    <img loading="lazy" src="sji-home.jpg" alt="Sangam Jha Institute homepage with courses and a quick quiz">
-    <div>
-      <small>Featured project</small>
-      <h3>Sangam Jha Institute</h3>
-      <p>Students can explore courses, take quizzes and track their progress. Parents can check attendance and fees, while teachers manage assignments and results.</p>
-      <div class="tags"><span>React</span><span>Vite</span><span>Express</span><span>MongoDB</span></div>
-      <div class="project-links">
-        <button type="button" aria-haspopup="dialog" aria-controls="institute-preview">View screenshots ↗</button>
-        <span class="credit">Private repository</span>
-      </div>
+    <div class="work-filters" hidden role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button type="button" data-filter="featured" aria-pressed="false">Featured</button>
+      <button type="button" data-filter="full" aria-pressed="false">Full stack</button>
+      <button type="button" data-filter="front" aria-pressed="false">Frontend</button>
     </div>
-  </article>
+  </div>
+  <div class="work-count" role="status"></div>
+  <div class="projects">
+    <article id="divya-puja" class="project featured" data-stack="full">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="divya-puja.jpg" alt="Divya Puja homepage with puja and Pandit Ji booking options"></div>
+      </div>
+      <div class="project-body">
+        <small>Featured · Booking platform</small>
+        <h3>Divya Puja App</h3>
+        <p>Compare fees, find an available Pandit Ji and book a home visit or an online consultation in Hindi or English.</p>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JavaScript</span></div>
+        <div class="project-links">
+          <a href="https://divya-puja.onrender.com/" target="_blank" rel="noopener noreferrer">Open live app</a>
+          <span class="credit">Private repository</span>
+        </div>
+      </div>
+    </article>
+    <article id="sangam-jha-institute" class="project featured" data-stack="full">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="sji-home.jpg" alt="Sangam Jha Institute homepage with courses and a quick quiz"></div>
+      </div>
+      <div class="project-body">
+        <small>Featured · Education</small>
+        <h3>Sangam Jha Institute</h3>
+        <p>Students can practise with quizzes, parents can check attendance and fees, and teachers can publish assignments and results.</p>
+        <div class="tags"><span>React</span><span>Vite</span><span>Express</span><span>MongoDB</span></div>
+        <div class="project-links">
+          <button type="button" aria-haspopup="dialog" aria-controls="institute-preview">View screenshots</button>
+          <span class="credit">Private repository</span>
+        </div>
+      </div>
+    </article>
+    <article id="support-desk" class="project" data-stack="full">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="lab/SupportDesk.png" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>IT support</small>
+        <h3>Support Desk</h3>
+        <p>Set a ticket’s priority and track it through resolution. Tickets stay in the current tab.</p>
+        <div class="tags"><span>React</span><span>Express</span><span>Node.js</span></div>
+        <div class="project-links">
+          <a href="lab/index.html?support">Try demo</a>
+          <a href="https://github.com/madhavkuma/portfolio/tree/master/lab/source/PortfolioApps">GitHub</a>
+        </div>
+        <div class="credit">AI-assisted project</div>
+      </div>
+    </article>
+    <article id="subnet-lab" class="project" data-stack="full">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="lab/Subnet.png" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>Networking</small>
+        <h3>SubnetLab</h3>
+        <p>Enter an IPv4 address to visualize the network bits and calculate the usable address range.</p>
+        <div class="tags"><span>JavaScript</span><span>Node.js</span><span>IPv4</span></div>
+        <div class="project-links">
+          <a href="lab/subnet.html">Try demo</a>
+          <a href="https://github.com/madhavkuma/portfolio/tree/master/lab/source/SubnetLab">GitHub</a>
+        </div>
+        <div class="credit">AI-assisted project</div>
+      </div>
+    </article>
+    <article id="crypto-tracker" class="project" data-stack="front">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="cripto.png" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>Market data</small>
+        <h3>Crypto Tracker</h3>
+        <p>Search cryptocurrencies and compare prices, trading volumes and market caps.</p>
+        <div class="tags"><span>JavaScript</span><span>REST API</span></div>
+        <div class="project-links">
+          <a href="https://madhavkuma.github.io/Crypto-Trackers-App/">Live demo</a>
+          <a href="https://github.com/madhavkuma/Crypto-Trackers-App">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article id="deskkit" class="project" data-stack="full">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="lab/DeskKit.png" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>E-commerce</small>
+        <h3>DeskKit</h3>
+        <p>Build a shopping cart, change quantities and try checkout without making a payment.</p>
+        <div class="tags"><span>React</span><span>Express</span><span>Node.js</span></div>
+        <div class="project-links">
+          <a href="lab/index.html">Try demo</a>
+          <a href="https://github.com/madhavkuma/portfolio/tree/master/lab/source/PortfolioApps">GitHub</a>
+        </div>
+        <div class="credit">AI-assisted project</div>
+      </div>
+    </article>
+    <article id="train-booking" class="project" data-stack="front">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="train-preview.png" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>Travel</small>
+        <h3>Train booking</h3>
+        <p>Choose a route, compare departures and reserve an available seat on a sample train.</p>
+        <div class="tags"><span>React</span><span>React Router</span><span>REST API</span></div>
+        <div class="project-links">
+          <a href="lab/booking.html?train">Try preview</a>
+          <a href="https://github.com/madhavkuma/portfolio/blob/master/lab/booking.js">Preview code</a>
+        </div>
+        <div class="credit">Recreated preview · JavaScript</div>
+      </div>
+    </article>
+    <article id="appointments" class="project" data-stack="front">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="clinic-preview.png" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>Healthcare</small>
+        <h3>Hospital appointments</h3>
+        <p>Filter doctors by specialty and choose a date and time for a sample appointment.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <div class="project-links">
+          <a href="lab/booking.html?clinic">Try preview</a>
+          <a href="https://github.com/madhavkuma/portfolio/blob/master/lab/booking.js">Preview code</a>
+        </div>
+        <div class="credit">Recreated preview · JavaScript</div>
+      </div>
+    </article>
+    <article id="portfolio-site" class="project" data-stack="front">
+      <div class="project-art">
+        <div class="project-window"><img loading="lazy" src="portfolio-preview.jpg" alt=""></div>
+      </div>
+      <div class="project-body">
+        <small>Personal site</small>
+        <h3>Personal portfolio</h3>
+        <p>Explore my work, download my résumé or get in touch. This site supports keyboard navigation and reduced motion.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <div class="project-links">
+          <a href="#home">View homepage</a>
+          <a href="https://github.com/madhavkuma/portfolio">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
   <dialog id="institute-preview" aria-label="Sangam Jha Institute screenshots">
     <div class="preview-controls">
       <button type="button" aria-pressed="true" aria-controls="sji-home">Homepage</button>
@@ -74,77 +203,7 @@
     <img id="sji-home" src="sji-home.jpg" alt="Sangam Jha Institute course overview and admission options">
     <img id="sji-classroom" hidden loading="lazy" src="sji-classroom.jpg" alt="Classroom dashboard showing lessons, progress and the next class">
   </dialog>
-  <article class="project">
-    <img loading="lazy" src="lab/SupportDesk.png" alt="">
-    <div>
-      <div class="tags"><span>React</span><span>Express</span><span>Node.js</span></div>
-      <h3>Support Desk</h3>
-      <p>Create a ticket, set its priority and track it through resolution. The browser demo keeps tickets for the current tab.</p>
-      <div class="project-links"><a href="lab/index.html?support">Try demo ↗</a><a href="https://github.com/madhavkuma/portfolio/tree/master/lab/source/PortfolioApps">GitHub ↗</a></div>
-      <div class="credit">AI-assisted project</div>
-    </div>
-  </article>
-  <article class="project">
-    <img loading="lazy" src="lab/Subnet.png" alt="">
-    <div>
-      <div class="tags"><span>JavaScript</span><span>IPv4</span></div>
-      <h3>SubnetLab</h3>
-      <p>Enter an IPv4 address and prefix to see the network bits, broadcast address and usable range.</p>
-      <div class="project-links"><a href="lab/subnet.html">Try demo ↗</a><a href="https://github.com/madhavkuma/portfolio/tree/master/lab/source/SubnetLab">GitHub ↗</a></div>
-      <div class="credit">AI-assisted project</div>
-    </div>
-  </article>
-  <article class="project">
-    <img loading="lazy" src="cripto.png" alt="">
-    <div>
-      <div class="tags"><span>JavaScript</span><span>REST API</span></div>
-      <h3>Crypto Tracker</h3>
-      <p>Search for coins and compare their prices, trading volumes and market capitalizations.</p>
-      <div class="project-links"><a href="https://madhavkuma.github.io/Crypto-Trackers-App/">Live demo ↗</a><a href="https://github.com/madhavkuma/Crypto-Trackers-App">GitHub ↗</a></div>
-      <div class="credit"></div>
-    </div>
-  </article>
-  <article class="project">
-    <img loading="lazy" src="lab/DeskKit.png" alt="">
-    <div>
-      <div class="tags"><span>React</span><span>Express</span><span>Node.js</span></div>
-      <h3>DeskKit · E-commerce</h3>
-      <p>Add workspace accessories to a cart, adjust quantities and try checkout without making a payment.</p>
-      <div class="project-links"><a href="lab/index.html">Try demo ↗</a><a href="https://github.com/madhavkuma/portfolio/tree/master/lab/source/PortfolioApps">GitHub ↗</a></div>
-      <div class="credit">AI-assisted project</div>
-    </div>
-  </article>
-  <article class="project">
-    <img loading="lazy" src="irctc.jpg" alt="">
-    <div>
-      <div class="tags"><span>React</span><span>React Router</span><span>REST API</span></div>
-      <h3>Train booking</h3>
-      <p>My IRCTC clone included train search, seat availability and sign-in. Try the booking flow with sample routes.</p>
-      <div class="project-links"><a href="lab/booking.html?train">Try preview ↗</a><a href="https://github.com/madhavkuma/portfolio/blob/master/lab/booking.js">Preview code ↗</a></div>
-      <div class="credit">Recreated preview · JavaScript</div>
-    </div>
-  </article>
-  <article class="project">
-    <img loading="lazy" src="HOSPITAL.jpg" alt="">
-    <div>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      <h3>Hospital appointments</h3>
-      <p>Explore the appointment flow from my three-month hospital project. Choose a specialty and a time slot.</p>
-      <div class="project-links"><a href="lab/booking.html?clinic">Try preview ↗</a><a href="https://github.com/madhavkuma/portfolio/blob/master/lab/booking.js">Preview code ↗</a></div>
-      <div class="credit">Recreated preview · JavaScript</div>
-    </div>
-  </article>
-  <article class="project">
-    <img loading="lazy" src="portfolio-preview.jpg" alt="">
-    <div>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      <h3>Personal portfolio</h3>
-      <p>This site brings my work and experience together with responsive navigation, scroll animations and reduced-motion support.</p>
-      <div class="project-links"><a href="#home">View homepage ↗</a><a href="https://github.com/madhavkuma/portfolio">GitHub ↗</a></div>
-      <div class="credit"></div>
-    </div>
-  </article>
-</div></section>
+</section>
 <section id="education" class="wrap"><small>04 / Background</small><h2>Experience & education</h2>
 <article class="experience">
   <span>Nittsu Logistics · 6 months</span>

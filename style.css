@@ -50,12 +50,6 @@ article,form{background:#101b29;border:1px solid var(--line);border-radius:18px;
 article:hover{border-color:#467a83;transform:translateY(-4px)}
 strong{font:28px monospace}
 h3{font-size:23px;margin:14px 0;letter-spacing:-.025em}
-.project{padding:0;overflow:hidden}
-.project img{width:100%;aspect-ratio:2;object-fit:cover;object-position:top;display:block}
-.project>div{padding:26px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{background:#183339;border-radius:6px;font-size:13px;padding:4px 10px}
-details{margin:16px 0}
 article a{margin-right:18px;font-weight:600}
 article a:hover,#contact a:hover{text-decoration:underline}
 ul{padding:0;list-style:none}
@@ -91,7 +85,7 @@ section{padding:54px 0}
 .talk,.btn{font-size:13px;padding:10px}
 .actions,.social{gap:10px}
 .social{gap:18px}
-article,form,.project>div{padding:20px}
+article,form{padding:20px}
 .split h2{margin-bottom:12px}
 footer{font-size:12px}
 }
@@ -101,27 +95,14 @@ footer{font-size:12px}
 }
 [hidden]{display:none!important}
 .experience{margin-bottom:26px}
-.project{display:flex;flex-direction:column}
-.project>div{display:flex;flex-direction:column;flex:1}
-.project h3{margin-bottom:0}
-.project-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
-.credit,.notice{color:var(--muted);font-size:13px}
-.project>div>.credit:not(:empty){margin-top:10px}
-.featured{border-color:#39736e}
-.featured .project-links{align-items:center;margin-top:20px}
+.notice{color:var(--muted);font-size:13px}
 button:disabled{opacity:.65;cursor:wait}
 [role=status]:empty{display:none}
-@media(min-width:761px){
-.projects .featured,.projects article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-}
 @media(min-width:761px) and (max-width:990px){
 nav{gap:14px}
 .brand{font-size:18px}
 }
 
-.project-links button{color:var(--mint);font-weight:600;padding:0;margin-right:18px}
-.project-links button:hover{text-decoration:underline}
-#sangam-jha-institute img{aspect-ratio:1366/800}
 #institute-preview{width:min(95vw,1160px);padding:0;background:#101b29;color:white;border:1px solid #39736e;border-radius:16px}
 #institute-preview::backdrop{background:#020911db;backdrop-filter:blur(6px)}
 #institute-preview img{display:block;width:100%;max-height:75vh;object-fit:contain}
@@ -130,3 +111,193 @@ nav{gap:14px}
 .preview-controls [aria-pressed=true]{color:#071822;background:var(--mint)}
 .preview-controls .close-preview{margin-left:auto;font-size:24px;line-height:1}
 body:has(dialog[open]){overflow:hidden}
+
+/* Selected work */
+.work-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:22px;
+  margin-bottom:34px;
+  flex-wrap:wrap;
+}
+.work-heading h2 {margin:10px 0 0}
+.work-filters {
+  display:flex;
+  max-width:100%;
+  background:#0f1a28;
+  padding:4px;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.work-filters button {
+  padding:9px 16px;
+  border-radius:10px;
+  color:#b8cadc;
+  font-size:14px;
+  font-weight:600;
+}
+.work-filters button:hover {color:white;background:#1c2b3e}
+.work-filters button[aria-pressed=true] {background:var(--mint);color:#061d21}
+.work-count {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.projects {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:24px;
+}
+.project {
+  --tone:#83d8cb;
+  display:flex;
+  flex-direction:column;
+  grid-column:span 2;
+  background:linear-gradient(145deg,#142234,#0d1724);
+  border-radius:20px;
+  padding:0;
+  overflow:hidden;
+  scroll-margin-top:24px;
+  transition:transform .35s ease,border-color .35s,box-shadow .35s;
+}
+.featured {grid-column:span 3}
+#divya-puja {--tone:#f4ac71}
+#sangam-jha-institute {--tone:#ad9dfb}
+#support-desk {--tone:#80b8eb}
+#crypto-tracker {--tone:#e8ac7d}
+#train-booking {--tone:#a5a9ff}
+#appointments {--tone:#61c5ce}
+#portfolio-site {--tone:#64a9cc;grid-column:1/-1}
+.project-art {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:center;
+  padding:6.5%;
+  background:linear-gradient(130deg,#ffffff54,transparent 58%,#11182a42),var(--tone);
+  overflow:hidden;
+}
+.project-art::before {
+  content:"";
+  position:absolute;
+  inset:-75% -35%;
+  z-index:-1;
+  background:repeating-radial-gradient(circle at 75% 45%, transparent 0 24px,#ffffff38 25px, transparent 26px);
+  transition:transform 1s ease;
+}
+.project-window {
+  background:#e7e9f1;
+  padding-top:5%;
+  position:relative;
+  box-shadow:0 16px 30px -8px #10192c73,0 0 0 1px #15243a22;
+  border-radius:9px;
+  overflow:hidden;
+  transition:transform .55s cubic-bezier(.2,.8,.25,1);
+}
+.project-window::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:2%;
+  width:12%;
+  height:0;
+  padding-top:5.75%;
+  background:radial-gradient(circle at 15% 50%,#fa806f 6%,transparent 7%),
+    radial-gradient(circle at 38% 50%,#e9b84e 7%,transparent 8%),
+    radial-gradient(circle at 61% 50%,#4dbca0 8%,transparent 9%);
+}
+.project-window img {display:block;width:100%;aspect-ratio:2;object-fit:cover;object-position:top}
+.project-body {padding:22px;display:flex;flex:1;flex-direction:column}
+.project-body small {font-size:11px;letter-spacing:1.45px;color:var(--tone)}
+.project-body h3 {margin:10px 0 0;font-size:24px}
+.project-body p {margin:12px 0 20px;font-size:15px}
+.featured .project-body {padding:26px 28px}
+.featured h3 {font-size:clamp(26px,2.3vw,32px)}
+.featured small::before {content:'✦';margin-right:8px;font-size:15px}
+.featured p {font-size:16px}
+.tags {display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tags span {
+  padding:3px 9px;
+  font-size:12px;
+  font-weight:500;
+  color:#c6d6e7;
+  background:#ffffff06;
+  border:1px solid #ffffff1a;
+  border-radius:7px;
+}
+.project-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:20px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+.project-links :is(button,a) {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  padding:6px 0;
+  font-size:14px;
+  font-weight:600;
+  color:#bed0df;
+  text-decoration:none;
+}
+.project-links :is(button,a):first-child {color:var(--mint)}
+.project-links :is(button,a)::after {content:'↗';font-size:17px;transition:transform .25s}
+.project-links :is(button,a):hover::after {transform:translate(2px,-2px)}
+.project-links a:hover {color:white}
+.featured .project-links :first-child {
+  background:var(--mint);
+  color:#071925;
+  padding:9px 16px;
+  border-radius:10px;
+}
+.featured .project-links :first-child:hover {background:#a7fff4}
+.credit {font-size:12px;color:#a3b4c7}
+.project-body>.credit {margin-top:8px}
+@media(min-width:761px) {
+  #crypto-tracker .project-body::after {content:"";height:27px}
+}
+@media(hover:hover) {
+  .project:hover {
+    transform:translateY(-5px);
+    border-color:var(--tone);
+    box-shadow:0 18px 38px #0004;
+  }
+  .project:hover .project-window {transform:translateY(-2px) scale(1.045)}
+  .project:hover .project-art::before {transform:translateX(-4%) rotate(10deg)}
+}
+@keyframes work-in {
+  from {opacity:0;transform:translateY(26px) scale(.98)}
+}
+.project.reveal {animation:work-in .55s cubic-bezier(.2,.75,.25,1) var(--delay,0ms) backwards}
+#institute-preview[open] {animation:work-in .26s ease-out}
+#institute-preview img:not([hidden]) {animation:rise .3s ease-out}
+@media(min-width:761px) {
+  #portfolio-site {display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  #portfolio-site .project-body {padding:clamp(22px,3vw,42px);justify-content:center}
+  #portfolio-site .tags {margin-top:0}
+}
+@media(max-width:1100px) {
+  .project {grid-column:span 3}
+  .project-body,.featured .project-body {padding:20px}
+  .projects {gap:18px}
+}
+@media(min-width:761px) and (max-width:1100px) {
+  .projects[data-view="full"] #deskkit,
+  .projects[data-view="front"] #appointments {
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+}
+@media(max-width:760px) {
+  .projects {display:flex;flex-direction:column;gap:24px}
+  .work-heading {align-items:start;flex-direction:column;margin-bottom:24px}
+  .work-filters {width:100%}
+  .work-filters button {flex:1;white-space:nowrap;padding:10px 0;font-size:clamp(11px,3.4vw,14px)}
+  .project-body,.featured .project-body {padding:clamp(16px,5vw,26px)}
+  .featured p {font-size:15px}
+  .project-body small {letter-spacing:1px;font-size:10px}
+}

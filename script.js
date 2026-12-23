@@ -32,7 +32,7 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
+  document.querySelectorAll('section[id]:not(#projects), .work-heading').forEach(section => observer.observe(section));
 }
 if (location.protocol === 'file:') {
   const resume = document.querySelector('[download]');
@@ -108,4 +108,54 @@ screens.forEach(button => button.addEventListener('click', () => showScreen(butt
 preview.querySelector('.close-preview').addEventListener('click', () => preview.close());
 preview.addEventListener('click', event => {
   if (event.target === preview) preview.close();
+});
+
+const filters = document.querySelector('.work-filters');
+const projects = [...document.querySelectorAll('.project')];
+const workCount = document.querySelector('.work-count');
+const revealProjects = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const card = entry.target;
+        card.style.setProperty('--delay', delay + 'ms');
+        card.classList.add('reveal');
+        revealProjects.unobserve(card);
+        delay = Math.min(delay + 85, 255);
+      }
+    })
+  : null;
+
+function filterWork(filter) {
+  document.querySelector(".projects").dataset.view = filter;
+  let count = 0;
+  for (const card of projects) {
+    const visible = filter === 'all' || card.dataset.stack === filter ||
+      (filter === 'featured' && card.classList.contains('featured'));
+    revealProjects?.unobserve(card);
+    card.classList.remove('reveal');
+    card.hidden = !visible;
+    if (visible) {
+      count++;
+      revealProjects?.observe(card);
+    }
+  }
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  }
+  workCount.textContent = count + ' projects shown';
+}
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button?.getAttribute('aria-pressed') === 'false') filterWork(button.dataset.filter);
+});
+filterWork('all');
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.hidden && projects.includes(target)) {
+    filterWork('all');
+    target.scrollIntoView();
+  }
 });
