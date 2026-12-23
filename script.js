@@ -91,3 +91,21 @@ form.addEventListener('submit', async event => {
     submit.disabled = false;
   }
 });
+
+const preview = document.querySelector('#institute-preview');
+const screens = preview.querySelectorAll('[aria-pressed]');
+function showScreen(selected) {
+  for (const button of screens) {
+    button.setAttribute('aria-pressed', String(button === selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
+  }
+}
+document.querySelector('[aria-controls="institute-preview"]').addEventListener('click', () => {
+  showScreen(screens[0]);
+  preview.showModal();
+});
+screens.forEach(button => button.addEventListener('click', () => showScreen(button)));
+preview.querySelector('.close-preview').addEventListener('click', () => preview.close());
+preview.addEventListener('click', event => {
+  if (event.target === preview) preview.close();
+});

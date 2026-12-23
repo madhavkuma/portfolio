@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://madhavkuma.github.io/portfolio/img.jpeg">
 <meta property="og:description" content="Explore my web development and IT support projects with interactive demos and source code.">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="script.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="script.js?v=3"></script>
 </head>
 <body id="home">
 <header><div class="wrap bar">
@@ -52,6 +52,28 @@
       </div>
     </div>
   </article>
+  <article class="project featured" id="sangam-jha-institute">
+    <img loading="lazy" src="sji-home.jpg" alt="Sangam Jha Institute homepage with courses and a quick quiz">
+    <div>
+      <small>Featured project</small>
+      <h3>Sangam Jha Institute</h3>
+      <p>Students can explore courses, take quizzes and track their progress. Parents can check attendance and fees, while teachers manage assignments and results.</p>
+      <div class="tags"><span>React</span><span>Vite</span><span>Express</span><span>MongoDB</span></div>
+      <div class="project-links">
+        <button type="button" aria-haspopup="dialog" aria-controls="institute-preview">View screenshots ↗</button>
+        <span class="credit">Private repository</span>
+      </div>
+    </div>
+  </article>
+  <dialog id="institute-preview" aria-label="Sangam Jha Institute screenshots">
+    <div class="preview-controls">
+      <button type="button" aria-pressed="true" aria-controls="sji-home">Homepage</button>
+      <button type="button" aria-pressed="false" aria-controls="sji-classroom">Classroom</button>
+      <button type="button" class="close-preview" aria-label="Close screenshots" autofocus>×</button>
+    </div>
+    <img id="sji-home" src="sji-home.jpg" alt="Sangam Jha Institute course overview and admission options">
+    <img id="sji-classroom" hidden loading="lazy" src="sji-classroom.jpg" alt="Classroom dashboard showing lessons, progress and the next class">
+  </dialog>
   <article class="project">
     <img loading="lazy" src="lab/SupportDesk.png" alt="">
     <div>

@@ -118,3 +118,15 @@ button:disabled{opacity:.65;cursor:wait}
 nav{gap:14px}
 .brand{font-size:18px}
 }
+
+.project-links button{color:var(--mint);font-weight:600;padding:0;margin-right:18px}
+.project-links button:hover{text-decoration:underline}
+#sangam-jha-institute img{aspect-ratio:1366/800}
+#institute-preview{width:min(95vw,1160px);padding:0;background:#101b29;color:white;border:1px solid #39736e;border-radius:16px}
+#institute-preview::backdrop{background:#020911db;backdrop-filter:blur(6px)}
+#institute-preview img{display:block;width:100%;max-height:75vh;object-fit:contain}
+.preview-controls{display:flex;gap:6px;align-items:center;padding:10px}
+.preview-controls button{padding:6px 10px;font-size:14px;border-radius:8px}
+.preview-controls [aria-pressed=true]{color:#071822;background:var(--mint)}
+.preview-controls .close-preview{margin-left:auto;font-size:24px;line-height:1}
+body:has(dialog[open]){overflow:hidden}
