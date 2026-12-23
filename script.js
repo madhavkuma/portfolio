@@ -1,276 +1,93 @@
-
-
-
-// ===============================
-// NAVBAR SCROLL EFFECT
-// ===============================
-
-const header = document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 50) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
+const menu = document.querySelector('#menu');
+const links = document.querySelector('nav');
+function toggleMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? '×' : '☰';
+}
+document.addEventListener('click', event => {
+  toggleMenu(event.target === menu && !links.classList.contains('open'));
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && links.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
   }
 });
-
-
-function downloadResume() {
-    window.open("Resume.pdf", "_blank");
+const sections = document.querySelectorAll('section[id]');
+function highlight() {
+  let current = 'home';
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= 150) current = section.id;
+  }
+  links.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.hash === '#' + current));
 }
-// ===============================
-// ACTIVE LINK ON SCROLL
-// ===============================
-
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
-
-window.addEventListener("scroll", () => {
-
-  let current = "";
-
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 150;
-    const sectionHeight = section.offsetHeight;
-
-    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-      current = section.getAttribute("id");
+highlight();
+window.addEventListener('scroll', highlight, {passive:true});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('enter');
+      observer.unobserve(entry.target);
     }
   });
+  document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
+}
+if (location.protocol === 'file:') {
+  const resume = document.querySelector('[download]');
+  resume.removeAttribute('download');
+  resume.target = '_blank';
+  resume.textContent = 'View résumé ↗';
+}
+const form = document.querySelector('#contact form');
+const feedback = form.querySelector('[role=status]');
+const submit = form.querySelector('button');
+const draft = document.querySelector('#draft');
 
-  navLinks.forEach(link => {
-    link.classList.remove("active");
-    if (link.getAttribute("href") === "#" + current) {
-      link.classList.add("active");
-    }
-  });
-
+form.addEventListener('input', event => {
+  event.target.setCustomValidity('');
+  feedback.textContent = '';
+  draft.hidden = true;
 });
 
-// ===============================
-// LOGO LOAD ANIMATION
-// ===============================
-
-window.addEventListener("DOMContentLoaded", () => {
-  const logo = document.querySelector(".logo");
-
-  setTimeout(() => {
-    logo.classList.add("show");
-  }, 200);
-});
-
-// ===============================
-// HERO PROFESSIONAL LOAD EFFECT
-// ===============================
-
-window.addEventListener("DOMContentLoaded", () => {
-
-  const elements = [
-    document.querySelector(".hero-title"),
-    document.querySelector(".hero-subtitle"),
-    document.querySelector(".hero-description"),
-    document.querySelector(".hero-buttons")
-  ];
-
-  elements.forEach((el, index) => {
-    setTimeout(() => {
-      el.classList.add("show");
-    }, index * 180); // smooth stagger
-  });
-
-});
-
-function submitForm(){
-  const name=document.getElementById("name").value;
-  const email=document.getElementById("email").value;
-  const message=document.getElementById("message").value;
-  const msg=document.getElementById("msg");
-
-  if(name===""||email===""||message===""){
-    msg.style.color="red";
-    msg.textContent="Please fill all fields";
-    return false;
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  const fields = form.elements;
+  const data = new URLSearchParams(new FormData(form));
+  if (data.get('_honey')) return;
+  if (!data.get('message').trim()) {
+    fields.message.setCustomValidity('Please enter a message.');
+    fields.message.reportValidity();
+    return;
   }
 
-  msg.style.color="lightgreen";
-  msg.textContent="Message Sent Successfully!";
-  return false;
-}
-function viewResume(){
-  window.open("resume.pdf", "_blank");
-}
-
-function downloadResume(){
-  const link = document.createElement("a");
-  link.href = "resume.pdf";
-  link.download = "Madhav_Kumar_Resume.pdf";
-  link.click();
-}
-
-// ===============================
-// hire me  Scroll Animation
-// ===============================
-
-    function scrollToSection(id) {
-  const section = document.getElementById(id);
-  if (section) {
-    section.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-// ===============================
-// Professional About section Scroll Animation
-// ===============================
-
-const fadeElements = document.querySelectorAll(".fade-up");
-
-const observer = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add("show");
-        }, index * 150); // soft stagger
-
-        observer.unobserve(entry.target); // animate once only
-      }
+  const subject = 'Portfolio enquiry from ' + data.get('name').trim();
+  const body = data.get('message').trim() + '\n\n' + data.get('name') + '\n' + data.get('email');
+  draft.href = 'mailto:mformadhav731@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  draft.hidden = true;
+  submit.disabled = true;
+  feedback.textContent = 'Sending…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    if (location.protocol === 'file:') throw new Error('Local preview');
+    const response = await fetch(form.action, {
+      method: 'POST', headers: {Accept: 'application/json'}, body: data,
+      signal: controller.signal
     });
-  },
-  {
-    threshold: 0.2
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message)) {
+      throw new Error('Delivery not confirmed');
+    }
+    feedback.textContent = 'Thanks! Your message was accepted for delivery.';
+    if (new URLSearchParams(new FormData(form)).toString() === data.toString()) form.reset();
+  } catch {
+    feedback.textContent = 'Delivery is unconfirmed. You can send the same message by email.';
+    draft.hidden = false;
+  } finally {
+    clearTimeout(timeout);
+    submit.disabled = false;
   }
-);
-
-fadeElements.forEach((el) => observer.observe(el));
-
-// Premium Education Animation
-
-const timelineItems = document.querySelectorAll(".timeline-item");
-const timeline = document.querySelector(".timeline");
-
-function animateTimeline() {
-  const triggerPoint = window.innerHeight * 0.8;
-
-  timelineItems.forEach(item => {
-    const itemTop = item.getBoundingClientRect().top;
-
-    if (itemTop < triggerPoint) {
-      item.classList.add("show");
-      timeline.classList.add("animate-line");
-    }
-  });
-}
-
-window.addEventListener("scroll", animateTimeline);
-
-
-/* =======================================
-   PROJECT SECTION ANIMATION (PRO LEVEL)
-======================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const projectCards = document.querySelectorAll(".project-card");
-
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
-
-      entries.forEach((entry, index) => {
-
-        if (entry.isIntersecting) {
-
-          // Stagger animation
-          setTimeout(() => {
-            entry.target.classList.add("show");
-          }, index * 180);
-
-          // Animate only once
-          observer.unobserve(entry.target);
-        }
-
-      });
-
-    },
-    {
-      threshold: 0.2
-    }
-  );
-
-  projectCards.forEach(card => {
-    observer.observe(card);
-  });
-
 });
-
-/* =======================================
-   CONTACT SLIDE ANIMATION
-======================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const contactSection = document.querySelector("#contact");
-  const left = document.querySelector(".slide-left");
-  const right = document.querySelector(".slide-right");
-
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-
-          if (left) left.classList.add("show");
-
-          setTimeout(() => {
-            if (right) right.classList.add("show");
-          }, 250);
-
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-
-  if (contactSection) observer.observe(contactSection);
-
-});
-
-
-/* =======================================
-   FORM MESSAGE FUNCTION
-======================================= */
-
-function submitForm() {
-  const msg = document.getElementById("msg");
-  msg.style.color = "#38bdf8";
-  msg.textContent = "Message sent successfully!";
-  return false;
-}
-
-/* =======================================
-   FOOTER FADE-IN ANIMATION
-======================================= */
-
-const footer = document.querySelector(".footer");
-
-const footerObserver = new IntersectionObserver(
-  (entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.2 }
-);
-
-if (footer) {
-  footer.style.opacity = "0";
-  footer.style.transform = "translateY(40px)";
-  footer.style.transition = "all 0.8s cubic-bezier(0.16,1,0.3,1)";
-  footerObserver.observe(footer);
-}
-
-

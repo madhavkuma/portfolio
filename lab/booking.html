@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Booking preview | Madhav Kumar Jha</title>
+  <link rel="icon" href="../logo.svg">
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script defer src="booking.js"></script>
+  <style>
+    main.wrap{width:min(710px,90%);padding:32px 0}
+    h1{font-size:clamp(36px,7vw,64px)}
+    select{width:100%;background:#0b1523;color:white;padding:12px;font:inherit;border-radius:10px;border:1px solid var(--line);margin:6px 0 18px}
+    fieldset{margin:8px 0 24px;padding:0;border:0;min-width:0}
+    #choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;margin:10px 0}
+    #choices label{display:flex;align-items:center;gap:8px;background:#08121e;padding:12px;border-radius:10px;border:1px solid var(--line)}
+    #choices label:has(:checked){border-color:var(--mint)}
+    #choices label:has(:disabled){opacity:.5}
+    input[type=radio]{margin:0;width:auto;accent-color:var(--mint)}
+    output{display:block;margin-bottom:20px;font-size:18px}
+    article:hover{transform:none}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"><a href="../index.html#projects">← Projects</a><small>Sample data</small></div>
+  <h1></h1>
+  <p>Interactive preview with fictional availability. No real reservations or payments.</p>
+  <form>
+    <label><span id="filter"></span><select name="category"></select></label>
+    <label>Date<input type="date" name="date" required></label>
+    <label><span id="option"></span><select name="service"></select></label>
+    <fieldset><legend></legend><div id="choices"></div></fieldset>
+    <button class="btn">Confirm demo booking</button>
+  </form>
+  <article hidden>
+    <h3>Demo booking confirmed</h3>
+    <output aria-live="polite"></output>
+    <button class="btn ghost">Start again</button>
+  </article>
+</main>
+</body>
+</html>
