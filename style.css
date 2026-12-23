@@ -141,9 +141,60 @@ form p,footer{font-size:14px;margin-bottom:0}
 @keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-.intro>*,.enter{animation:rise .7s ease-out backwards}
-.intro h2{animation-delay:.12s}
-.intro p,.actions,.social{animation-delay:.22s}
+.intro>:not(.hero-name),.enter{animation:rise .7s ease-out backwards}
+.intro h2{animation-delay:.32s}
+.intro p,.actions,.social{animation-delay:.42s}
+
+/* Stagger the two lines without changing the heading's footprint. */
+.hero-name {white-space:nowrap}
+.name-line {
+  --ink:#f5f8ff;
+  --start:.06s;
+  display:inline-block;
+  color:var(--ink);
+  padding-inline:.055em;
+  margin-inline:-.055em;
+  animation:name-arrive .78s cubic-bezier(.18,.8,.22,1) var(--start) backwards;
+}
+.name-line + br + .name-line {
+  --ink:#c7f6f4;
+  --start:.2s;
+}
+@supports (background-clip:text) {
+  .name-line {
+    background:linear-gradient(108deg,var(--ink) 34%,#91cbff 43%,#6df2dc 48%,#fff 52%,var(--ink) 62%);
+    background-size:320% 100%;
+    background-position:100% 0;
+    background-clip:text;
+    color:transparent;
+    animation-name:name-arrive,name-shine;
+    animation-duration:.78s,8s;
+    animation-delay:var(--start),calc(.65s + var(--start));
+    animation-timing-function:cubic-bezier(.18,.8,.22,1),linear;
+    animation-iteration-count:1,infinite;
+    animation-fill-mode:backwards,none;
+  }
+}
+.name-dot {
+  display:inline-block;
+  transform-origin:50% 85%;
+  animation:name-accent .52s .66s cubic-bezier(.24,1.6,.4,1) backwards;
+  text-shadow:0 0 .24em #62e5da60;
+}
+@keyframes name-arrive {
+  from {opacity:0;transform:translateY(.34em);clip-path:inset(0 0 95%)}
+  to {opacity:1;transform:translateY(0);clip-path:inset(0)}
+}
+@keyframes name-shine {
+  0% {background-position:100% 0}
+  30%,100% {background-position:0 0}
+}
+@keyframes name-accent {
+  from {opacity:0;transform:scale(.2) translateY(-.35em)}
+}
+@media(forced-colors:active) {
+  .name-line {color:CanvasText;background:none}
+}
 @media(max-width:900px){
 #menu{display:block;order:3;font-size:24px}
 .talk{margin-left:auto}
