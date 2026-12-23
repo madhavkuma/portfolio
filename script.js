@@ -159,3 +159,20 @@ window.addEventListener('hashchange', () => {
     target.scrollIntoView();
   }
 });
+
+// Move the badges and frame at different depths without distorting the photo.
+const portrait = document.querySelector('.art');
+const allowDepth = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+function centerPortrait() {
+  portrait.style.removeProperty('--x');
+  portrait.style.removeProperty('--y');
+}
+portrait.addEventListener('pointermove', event => {
+  if (!allowDepth.matches || event.pointerType === 'touch') return;
+  const box = portrait.getBoundingClientRect();
+  portrait.style.setProperty('--x', ((event.clientX - box.left) / box.width - .5) * 20 + 'px');
+  portrait.style.setProperty('--y', ((event.clientY - box.top) / box.height - .5) * 20 + 'px');
+});
+portrait.addEventListener('pointerleave', centerPortrait);
+portrait.addEventListener('pointercancel', centerPortrait);
+allowDepth.addEventListener('change', centerPortrait);
