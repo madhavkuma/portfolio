@@ -42,53 +42,96 @@ if (location.protocol === 'file:') {
 }
 const form = document.querySelector('#contact form');
 const feedback = form.querySelector('[role=status]');
-const submit = form.querySelector('button');
+const submit = form.querySelector('[type=submit]');
 const draft = document.querySelector('#draft');
+const recipient = draft.href;
+
+function showStatus(message, state = 'info') {
+  feedback.dataset.state = state;
+  feedback.textContent = message;
+}
+
+function updateDraft() {
+  const data = new FormData(form);
+  const name = data.get('name').trim();
+  const subject = name ? 'Portfolio enquiry from ' + name : 'Portfolio enquiry';
+  const body = [data.get('message').trim(), name, data.get('email').trim()].filter(Boolean).join('\r\n\r\n');
+  draft.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
 
 form.addEventListener('input', event => {
   event.target.setCustomValidity('');
-  feedback.textContent = '';
-  draft.hidden = true;
+  if (!submit.disabled) showStatus('');
+  updateDraft();
+});
+
+draft.addEventListener('click', event => {
+  if (submit.disabled) {
+    event.preventDefault();
+    showStatus('A message is already being sent. Please wait for confirmation.');
+    return;
+  }
+  updateDraft();
+  showStatus('Tap Send in your email app. If no app opens, email mformadhav731@gmail.com directly.');
 });
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
   const fields = form.elements;
-  const data = new URLSearchParams(new FormData(form));
+  const data = new FormData(form);
   if (data.get('_honey')) return;
   if (!data.get('message').trim()) {
     fields.message.setCustomValidity('Please enter a message.');
     fields.message.reportValidity();
     return;
   }
+  updateDraft();
+  if (location.protocol === 'file:' || !navigator.onLine) {
+    showStatus('Direct sending needs an internet connection and the live site. Open your email app to save a draft.', 'error');
+    return;
+  }
 
-  const subject = 'Portfolio enquiry from ' + data.get('name').trim();
-  const body = data.get('message').trim() + '\n\n' + data.get('name') + '\n' + data.get('email');
-  draft.href = 'mailto:mformadhav731@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  draft.hidden = true;
-  submit.disabled = true;
-  feedback.textContent = 'Sending…';
+  const original = new URLSearchParams(data).toString();
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const reminder = setTimeout(() => {
+    showStatus('Waiting for FormSubmit. Please avoid sending a second copy.');
+  }, 8000);
+  const timeout = setTimeout(() => controller.abort(), 120000);
+  submit.disabled = true;
+  draft.setAttribute('aria-disabled', 'true');
+  submit.textContent = 'Sending?';
+  showStatus('Sending via FormSubmit?');
   try {
-    if (location.protocol === 'file:') throw new Error('Local preview');
     const response = await fetch(form.action, {
       method: 'POST', headers: {Accept: 'application/json'}, body: data,
       signal: controller.signal
     });
-    const result = await response.json();
-    if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message)) {
-      throw new Error('Delivery not confirmed');
+    if (!response.ok) {
+      showStatus(response.status === 429
+        ? 'Too many requests. Please try later or use your email app.'
+        : 'FormSubmit returned an error (' + response.status + '). Your message is still here.', 'error');
+      return;
     }
-    feedback.textContent = 'Thanks! Your message was accepted for delivery.';
-    if (new URLSearchParams(new FormData(form)).toString() === data.toString()) form.reset();
+    const result = await response.json();
+    if (String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message)) {
+      showStatus('FormSubmit did not accept this message. Choose Open email app and tap Send.', 'error');
+      return;
+    }
+    showStatus('Thanks! FormSubmit accepted your message for delivery.', 'success');
+    if (new URLSearchParams(new FormData(form)).toString() === original) {
+      form.reset();
+      draft.href = recipient;
+    }
   } catch {
-    feedback.textContent = 'Delivery is unconfirmed. You can send the same message by email.';
-    draft.hidden = false;
+    const reason = controller.signal.aborted ? 'FormSubmit took too long to respond.' : 'Could not confirm delivery with FormSubmit.';
+    showStatus(reason + ' Your message may already be on its way. Your text is still here.', 'error');
   } finally {
+    clearTimeout(reminder);
     clearTimeout(timeout);
     submit.disabled = false;
+    draft.removeAttribute('aria-disabled');
+    submit.textContent = 'Send message ?';
   }
 });
 

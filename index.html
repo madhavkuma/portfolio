@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://madhavkuma.github.io/portfolio/img.jpeg">
 <meta property="og:description" content="Explore my web development and IT support projects with interactive demos and source code.">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=7">
-<script defer src="script.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script defer src="script.js?v=6"></script>
 </head>
 <body id="home">
 <header><div class="wrap bar">
@@ -244,9 +244,11 @@
   <label>Message<textarea name="message" rows="4" maxlength="1200" required></textarea></label>
   <input type="hidden" name="_subject" value="New portfolio enquiry">
   <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
-  <button type="submit" class="btn">Send message ↗</button>
-  <p class="notice">FormSubmit forwards your message to my inbox.</p>
+  <div class="contact-actions">
+    <button type="submit" class="btn">Send message ↗</button>
+    <a class="btn ghost" id="draft" href="mailto:mformadhav731@gmail.com">Open email app</a>
+  </div>
+  <p class="notice">Send via FormSubmit or review a draft in your email app.</p>
   <p role="status" aria-live="polite"></p>
-  <a id="draft" hidden href="mailto:mformadhav731@gmail.com">Open message in email app ↗</a>
 </form></section>
 </main><footer class="wrap bar">© 2026 Madhav Kumar Jha<a href="#home">Back to top ↑</a></footer></body></html>

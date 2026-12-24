@@ -236,6 +236,14 @@ footer{font-size:12px}
 [hidden]{display:none!important}
 .experience{margin-bottom:26px}
 .notice{color:var(--muted);font-size:13px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px}
+.contact-actions>*{flex:1 1 auto;white-space:nowrap}
+#contact #draft:hover{color:#071820;text-decoration:none}
+.contact-actions button:disabled{transform:none}
+#contact #draft[aria-disabled]{opacity:.55;cursor:wait;transform:none;background:#101c29;color:var(--muted)}
+#contact [role=status]{color:#c1ebfa;overflow-wrap:anywhere}
+#contact [role=status][data-state=error]{color:#ffd5a2}
+#contact [role=status][data-state=success]{color:var(--mint)}
 button:disabled{opacity:.65;cursor:wait}
 [role=status]:empty{display:none}
 @media(min-width:761px) and (max-width:990px){
