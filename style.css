@@ -240,6 +240,16 @@ footer{font-size:12px}
 .contact-actions>*{flex:1 1 auto;white-space:nowrap}
 #contact #draft:hover{color:#071820;text-decoration:none}
 .contact-actions button:disabled{transform:none}
+.contact-actions button:disabled::before {
+  content:"";
+  width:1em;
+  height:1em;
+  border:2px solid currentColor;
+  border-right-color:transparent;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+#send-timer{font-size:14px;font-variant-numeric:tabular-nums;color:var(--mint);margin-top:6px}
 #contact #draft[aria-disabled]{opacity:.55;cursor:wait;transform:none;background:#101c29;color:var(--muted)}
 #contact [role=status]{color:#c1ebfa;overflow-wrap:anywhere}
 #contact [role=status][data-state=error]{color:#ffd5a2}

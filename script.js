@@ -45,6 +45,9 @@ const feedback = form.querySelector('[role=status]');
 const submit = form.querySelector('[type=submit]');
 const draft = document.querySelector('#draft');
 const recipient = draft.href;
+const sendTimer = document.querySelector('#send-timer');
+const sendLabel = submit.textContent;
+const confirmationLimit = 120000;
 
 function showStatus(message, state = 'info') {
   feedback.dataset.state = state;
@@ -94,14 +97,20 @@ form.addEventListener('submit', async event => {
 
   const original = new URLSearchParams(data).toString();
   const controller = new AbortController();
-  const reminder = setTimeout(() => {
-    showStatus('Waiting for FormSubmit. Please avoid sending a second copy.');
-  }, 8000);
-  const timeout = setTimeout(() => controller.abort(), 120000);
+  const deadline = Date.now() + confirmationLimit;
+  function updateTimer() {
+    const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    sendTimer.textContent = 'Time left before timeout: ' + time;
+  }
+  const timeout = setTimeout(() => controller.abort(), confirmationLimit);
+  const clock = setInterval(updateTimer, 1000);
+  updateTimer();
+  sendTimer.hidden = false;
   submit.disabled = true;
   draft.setAttribute('aria-disabled', 'true');
-  submit.textContent = 'Sending?';
-  showStatus('Sending via FormSubmit?');
+  submit.textContent = 'Sending';
+  showStatus('Waiting for confirmation. Keep this screen open for up to 2 minutes.');
   try {
     const response = await fetch(form.action, {
       method: 'POST', headers: {Accept: 'application/json'}, body: data,
@@ -127,11 +136,13 @@ form.addEventListener('submit', async event => {
     const reason = controller.signal.aborted ? 'FormSubmit took too long to respond.' : 'Could not confirm delivery with FormSubmit.';
     showStatus(reason + ' Your message may already be on its way. Your text is still here.', 'error');
   } finally {
-    clearTimeout(reminder);
+    clearInterval(clock);
     clearTimeout(timeout);
+    sendTimer.hidden = true;
+    sendTimer.textContent = '';
     submit.disabled = false;
     draft.removeAttribute('aria-disabled');
-    submit.textContent = 'Send message ?';
+    submit.textContent = sendLabel;
   }
 });
 
