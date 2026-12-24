@@ -34,24 +34,18 @@ if ('IntersectionObserver' in window) {
   });
   document.querySelectorAll('section[id]:not(#projects), .work-heading').forEach(section => observer.observe(section));
 }
-if (location.protocol === 'file:') {
-  const resume = document.querySelector('[download]');
-  resume.removeAttribute('download');
-  resume.target = '_blank';
-  resume.textContent = 'View résumé ↗';
-}
 const form = document.querySelector('#contact form');
 const feedback = form.querySelector('[role=status]');
 const submit = form.querySelector('[type=submit]');
 const draft = document.querySelector('#draft');
 const recipient = draft.href;
 const sendTimer = document.querySelector('#send-timer');
-const sendLabel = submit.textContent;
+
 const confirmationLimit = 120000;
 
 function showStatus(message, state = 'info') {
   feedback.dataset.state = state;
-  feedback.textContent = message;
+  feedback.textContent = localize(message);
 }
 
 function updateDraft() {
@@ -85,7 +79,7 @@ form.addEventListener('submit', async event => {
   const data = new FormData(form);
   if (data.get('_honey')) return;
   if (!data.get('message').trim()) {
-    fields.message.setCustomValidity('Please enter a message.');
+    fields.message.setCustomValidity(localize('Please enter a message.'));
     fields.message.reportValidity();
     return;
   }
@@ -101,7 +95,7 @@ form.addEventListener('submit', async event => {
   function updateTimer() {
     const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
     const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-    sendTimer.textContent = 'Time left before timeout: ' + time;
+    sendTimer.textContent = localize('Time left before timeout') + ' ' + time;
   }
   const timeout = setTimeout(() => controller.abort(), confirmationLimit);
   const clock = setInterval(updateTimer, 1000);
@@ -109,7 +103,7 @@ form.addEventListener('submit', async event => {
   sendTimer.hidden = false;
   submit.disabled = true;
   draft.setAttribute('aria-disabled', 'true');
-  submit.textContent = 'Sending';
+  submit.textContent = localize('Sending');
   showStatus('Waiting for confirmation. Keep this screen open for up to 2 minutes.');
   try {
     const response = await fetch(form.action, {
@@ -142,7 +136,7 @@ form.addEventListener('submit', async event => {
     sendTimer.textContent = '';
     submit.disabled = false;
     draft.removeAttribute('aria-disabled');
-    submit.textContent = sendLabel;
+    submit.textContent = localize('Send message ↗');
   }
 });
 
@@ -154,7 +148,7 @@ function showScreen(selected) {
     document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
   }
 }
-document.querySelector('[aria-controls="institute-preview"]').addEventListener('click', () => {
+document.querySelector('[aria-controls="institute-preview"]')?.addEventListener('click', () => {
   showScreen(screens[0]);
   preview.showModal();
 });
@@ -198,7 +192,7 @@ function filterWork(filter) {
   for (const button of filters.children) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   }
-  workCount.textContent = count + ' projects shown';
+  workCount.textContent = count + ' ' + localize('projects shown');
 }
 filters.hidden = false;
 filters.addEventListener('click', event => {
