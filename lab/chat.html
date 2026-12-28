@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY Chatting app · Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eeeff9;color:#22233e;font:16px/1.45 "Segoe UI",system-ui,sans-serif;--accent:#6047e9;--line:#e3e4f2}
+button,input{font:inherit;color:inherit;border:0;background:transparent;min-width:0}
+button,a{cursor:pointer;touch-action:manipulation}
+button{border-radius:12px;padding:10px;font-weight:600}
+button:hover{background:#eeebff}
+:focus-visible{outline:3px solid #987aff;outline-offset:2px}
+main{height:100vh;height:100dvh;max-width:1140px;margin:auto;padding:clamp(8px,3vh,32px) 16px;display:flex;flex-direction:column;gap:14px}
+header,nav,form,.line,.brand{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;font-size:14px}
+a,header button{color:#4732ac;text-decoration:none;font-weight:600}
+header button{padding:6px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.6px}
+.brand strong{color:var(--accent)}
+.logo{display:grid;place-items:center;width:37px;height:37px;background:linear-gradient(140deg,#946dff,#4732ce);border-radius:13px;color:white;position:relative}
+.logo:after{content:"";position:absolute;width:9px;height:9px;border-radius:100%;background:#59ebc2;right:2px;top:2px;border:2px solid var(--accent)}
+section{flex:1;display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:0;overflow:hidden;border-radius:22px;background:radial-gradient(#e4e5f5 .9px,transparent 1px) 0 0/18px 18px,#f7f8fe;border:1px solid var(--line);box-shadow:0 10px 40px #2525550a}
+nav{grid-row:1/4;flex-direction:column;align-items:stretch;background:white;padding:26px 14px;border-right:1px solid var(--line)}
+nav button{display:flex;align-items:center;gap:10px;text-align:left}
+nav button[aria-pressed=true]{background:#efedff;color:#4e35c6}
+nav span{background:#e3deff;color:#5640d4;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;flex:none}
+nav button:last-child span{background:#d4f4ea;color:#047659}
+nav small{font-weight:700;letter-spacing:1.4px;color:#686a86;padding:6px 10px}
+aside{padding:18px 5%;background:white;border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0 0 3px}
+p{font-size:14px;color:#5b5f79;margin:0}
+#feed{min-height:0;overflow:auto;padding:24px 5%;display:flex;flex-direction:column;gap:18px}
+article{align-self:flex-start;max-width:90%}
+article.mine{align-self:flex-end;text-align:right}
+article small{color:#62647d;display:block;margin:0 4px 5px}
+.line div{background:white;border-radius:16px 16px 16px 4px;box-shadow:0 2px 6px #22254a0d;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;text-align:left}
+.mine .line{flex-direction:row-reverse}
+.mine .line div{background:var(--accent);color:white;border-radius:16px 16px 4px}
+.line button{font-size:22px;line-height:1;color:#706b9b;flex:none;min-width:42px}
+.line button[aria-pressed=true]{background:#ffe6ef;color:#c62f63}
+form{margin:10px 4% 22px;padding:8px;background:white;border:1px solid #dedff2;border-radius:20px}
+form:focus-within{border-color:#9b8aff}
+input{flex:1;padding:8px;outline:none!important}
+form button{background:var(--accent);color:white;padding:11px 18px}
+form button:hover{background:#4732c6}
+form button:disabled{background:#e6e4f6;color:#686287;cursor:default}
+@media(max-width:700px){
+ main{padding:0;gap:0}header{padding:10px 12px;background:white;font-size:13px}.brand{font-size:15px}.logo,nav small{display:none}
+ section{border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+ nav{grid-row:1;flex-direction:row;padding:6px;gap:6px;border:0}nav button{flex:1;justify-content:center;font-size:14px;padding:8px;gap:6px}
+ nav span{width:28px;height:28px;border-radius:9px}aside{padding:8px 4% 12px}h1{display:none}p{font-size:13px;text-align:center}
+ article{max-width:100%}#feed{padding:18px 4%}form{margin:6px 3% 12px}.line{gap:4px}.line div{padding:10px 13px}
+}
+@media(max-width:365px){.brand{font-size:13px}nav span{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../index.html#my-chatting-app" data-hi="← पोर्टफोलियो">← Portfolio</a>
+<div class="brand"><span class="logo">M</span><span><strong>MY</strong> Chatting app</span></div>
+<button id="reset" data-hi="रीसेट">Reset</button>
+</header>
+<section>
+<nav aria-label="Chats">
+<small data-hi="चैट चुनें">CHATS</small>
+<button><span>#</span>Design Studio</button>
+<button><span>M</span>Maya</button>
+</nav>
+<aside>
+<h1>Design Studio</h1>
+<p data-hi="ऑफ़लाइन डेमो · संदेश केवल यहाँ दिखेंगे। पेज रीलोड करने पर मिट जाएँगे।">Offline demo · Messages stay on this page and disappear on reload.</p>
+</aside>
+<div id="feed" role="log" aria-label="Messages"></div>
+<form autocomplete="off">
+<input maxlength="2000" placeholder="Type a message…" aria-label="Message" required>
+<button disabled data-hi="भेजें">Send</button>
+</form>
+</section>
+</main>
+<script>
+let hi=false;
+try { hi=localStorage.getItem('mj-language')==='hi'; } catch {}
+const $=selector=>document.querySelector(selector);
+const input=$('input'),feed=$('#feed'),tabs=document.querySelectorAll('nav button');
+if(hi){
+  document.documentElement.lang='hi';
+  document.querySelectorAll('[data-hi]').forEach(el=>el.textContent=el.dataset.hi);
+  input.placeholder='संदेश लिखें…';
+  input.setAttribute('aria-label','संदेश');
+}
+const you=hi?'आप':'You';
+const say=(en,hindi)=>hi?hindi:en;
+let chats,current=0;
+function reset(){
+  chats=[
+    {name:'Design Studio',draft:'',messages:[
+      {name:you,text:say('The mobile layout is ready for the demo!','डेमो के लिए मोबाइल लेआउट तैयार है!')},
+      {name:'Maya',text:say('Nice! Can we try the video call too?','बढ़िया! वीडियो कॉल भी ट्राई करें?')},
+      {name:you,text:say('Yes, I tested it on my phone.','हाँ, मैंने अपने फ़ोन पर चेक कर लिया।'),liked:true},
+      {name:'Dev',text:say('Great, see you at 4! 👋','ठीक है, चार बजे मिलते हैं! 👋')}
+    ]},
+    {name:'Maya',draft:'',messages:[
+      {name:'Maya',text:say('Which colour should we use for the chat bubbles?','चैट के लिए कौन सा रंग रखें?')},
+      {name:you,text:say('I like violet. It matches the logo.','बैंगनी अच्छा लगेगा। लोगो से भी मिलता है।')},
+      {name:'Maya',text:say('Violet it is! 💜','फिर बैंगनी ही सही! 💜')}
+    ]}
+  ];
+  input.value='';
+  openChat(0);
+}
+function append(message){
+  const row=document.createElement('article');
+  if(message.name===you)row.className='mine';
+  const label=document.createElement('small');
+  label.textContent=message.name;
+  const line=document.createElement('div');
+  line.className='line';
+  const bubble=document.createElement('div');
+  bubble.textContent=message.text;
+  const heart=document.createElement('button');
+  heart.setAttribute('aria-label',say('Like message','संदेश पसंद करें'));
+  function paint(){
+    heart.textContent=message.liked?'♥':'♡';
+    heart.setAttribute('aria-pressed',String(!!message.liked));
+  }
+  heart.onclick=()=>{message.liked=!message.liked;paint()};
+  paint();
+  line.append(bubble,heart);
+  row.append(label,line);
+  feed.append(row);
+}
+function updateSend(){ $('form button').disabled=!input.value.trim(); }
+function openChat(index){
+  chats[current].draft=input.value;
+  current=index;
+  tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+  const chat=chats[index];
+  $('h1').textContent=chat.name;
+  input.value=chat.draft;
+  updateSend();
+  feed.replaceChildren();
+  chat.messages.forEach(append);
+  feed.scrollTop=feed.scrollHeight;
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const text=input.value.trim();
+  if(!text)return;
+  const message={name:you,text};
+  chats[current].messages.push(message);
+  append(message);
+  input.value='';
+  updateSend();
+  input.focus();
+  feed.scrollTop=feed.scrollHeight;
+};
+tabs.forEach((btn,i)=>btn.onclick=()=>openChat(i));
+input.oninput=updateSend;
+$('#reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>
