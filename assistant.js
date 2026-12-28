@@ -30,7 +30,7 @@
     ()=>say('Madhav is open to work. Send the role and project details through the contact section.','माधव काम के लिए उपलब्ध हैं। संपर्क सेक्शन में नौकरी या प्रोजेक्ट की जानकारी भेजें।'),'#contact','Let’s talk');
   topic('github|repositories|coding profiles|contributions|गिटहब',()=>'GitHub · @madhavkuma','https://github.com/madhavkuma','GitHub');
   topic('android app|apk|download app|ऐप डाउनलोड|एंड्रॉयड',()=>say('The Android app includes an offline portfolio.','Android ऐप में ऑफलाइन पोर्टफोलियो भी है।'),'#download','Android');
-  const aliases={'divya-puja':'पूजा|दिव्य पूजा|pandit','sangam-jha-institute':'sangam|संगम झा|institute','crypto-tracker':'crypto|क्रिप्टो','support-desk':'support tickets','train-booking':'irctc|ट्रेन','appointments':'hospital|doctor|अस्पताल','subnet-lab':'subnet|ipv4'};
+  const aliases={'my-chatting-app':'chat app|messaging|video call|चैट','divya-puja':'पूजा|दिव्य पूजा|pandit','sangam-jha-institute':'sangam|संगम झा|institute','crypto-tracker':'crypto|क्रिप्टो','support-desk':'support tickets','train-booking':'irctc|ट्रेन','appointments':'hospital|doctor|अस्पताल','subnet-lab':'subnet|ipv4'};
   items.forEach(p=>topic([p.title,p.category,aliases[p.id]||p.title].join('|'),()=>p.title+' · '+say(p.description,p.descriptionHi||p.description)+' '+p.tags,'#'+p.id,'Project details'));
   function features(text){
     const words=text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)||[];

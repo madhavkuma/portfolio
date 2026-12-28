@@ -1,6 +1,25 @@
 window.catalog = {
   "projects": [
     {
+      "id": "my-chatting-app",
+      "title": "MY Chatting app",
+      "category": "Real-time messaging",
+      "description": "Start a private chat, invite friends to a group, or switch from messages to a one-on-one voice or video call.",
+      "stack": "full",
+      "featured": true,
+      "tags": "Node.js, MongoDB, SQLite, WebRTC",
+      "image": "my-chatting-app.jpg",
+      "link": "",
+      "action": "View screenshot",
+      "source": "",
+      "credit": "Private repository",
+      "features": "Direct and group chats · Voice notes · File sharing · Voice and video calls",
+      "challenge": "People need to catch up after a connection drops. When a chat reconnects, the server sends recent messages from SQLite, then streams new ones through Server-Sent Events.",
+      "descriptionHi": "किसी दोस्त से निजी चैट करें, ग्रुप में दोस्तों को बुलाएँ या चैट से सीधे वॉइस या वीडियो कॉल शुरू करें।",
+      "featuresHi": "निजी और ग्रुप चैट · वॉइस नोट · फ़ाइल शेयरिंग · वॉइस और वीडियो कॉल",
+      "challengeHi": "कनेक्शन टूटने पर कुछ संदेश छूट सकते हैं। चैट दोबारा जुड़ते ही सर्वर SQLite से हाल के संदेश भेजता है। इसके बाद नए संदेश Server-Sent Events के ज़रिए आते हैं।"
+    },
+    {
       "id": "divya-puja",
       "title": "Divya Puja App",
       "category": "Booking platform",

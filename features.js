@@ -11,6 +11,7 @@ const dictionary = new Map(Object.entries({
   Followers:'फ़ॉलोअर',Contributions:'योगदान','Browse repositories ↗':'रेपो देखें ↗',
   'Loading GitHub activity…':'GitHub गतिविधि लोड हो रही है…',
   '03 / Projects':'03 / प्रोजेक्ट','Selected work':'चुनिंदा प्रोजेक्ट','All work':'सभी',Featured:'खास',
+  'Real-time messaging':'रियल टाइम चैट','View screenshot':'स्क्रीनशॉट देखें',
   'Full stack':'फुल स्टैक','Booking platform':'बुकिंग प्लेटफ़ॉर्म',Education:'शिक्षा','IT support':'आईटी सपोर्ट',
   Networking:'नेटवर्किंग','Market data':'बाज़ार डेटा','E-commerce':'ई-कॉमर्स',Travel:'यात्रा',
   Healthcare:'स्वास्थ्य','Personal site':'निजी वेबसाइट','Open live app':'ऐप खोलें','View screenshots':'स्क्रीनशॉट देखें',
@@ -151,6 +152,12 @@ for (const p of items) {
     const btn=elem('button','View screenshots');
     btn.setAttribute('aria-haspopup','dialog');
     btn.setAttribute('aria-controls','institute-preview');
+    actions.append(btn);
+  } else if(p.image && p.action){
+    const btn=elem('button',p.action);
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.setAttribute('aria-controls','viewer');
+    btn.onclick=()=>showViewer(p.title,picture(p.image,p.title));
     actions.append(btn);
   }
   if(p.source) actions.append(link(p.source.includes('/blob/')?'Preview code':'GitHub',p.source));
