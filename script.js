@@ -40,12 +40,18 @@ const submit = form.querySelector('[type=submit]');
 const draft = document.querySelector('#draft');
 const recipient = draft.href;
 const sendTimer = document.querySelector('#send-timer');
+const alternatives = document.querySelector('#contact-alternatives');
+const waDraft = document.querySelector('#wa-draft');
+const stopWait = document.querySelector('#stop-wait');
+const whatsapp = document.querySelector('#contact .whatsapp').href;
 
 const confirmationLimit = 120000;
 
 function showStatus(message, state = 'info') {
   feedback.dataset.state = state;
   feedback.textContent = localize(message);
+  if (state === 'error') alternatives.hidden = false;
+  if (state === 'success') alternatives.hidden = true;
 }
 
 function updateDraft() {
@@ -54,12 +60,28 @@ function updateDraft() {
   const subject = name ? 'Portfolio enquiry from ' + name : 'Portfolio enquiry';
   const body = [data.get('message').trim(), name, data.get('email').trim()].filter(Boolean).join('\r\n\r\n');
   draft.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  waDraft.href = whatsapp + '?text=' + encodeURIComponent(body);
+  return body;
 }
+
+waDraft.addEventListener('click', updateDraft);
+document.querySelector('#copy-message').addEventListener('click', async () => {
+  const text = updateDraft();
+  try {
+    await navigator.clipboard.writeText(text);
+    showStatus('Copied. Paste the message into your email or chat app.');
+  } catch {
+    form.elements.message.focus();
+    form.elements.message.select();
+    showStatus('Select Copy to copy the highlighted message.');
+  }
+});
 
 form.addEventListener('input', event => {
   event.target.setCustomValidity('');
   if (!submit.disabled) showStatus('');
   updateDraft();
+  if (!form.elements.message.value.trim()) alternatives.hidden = true;
 });
 
 draft.addEventListener('click', event => {
@@ -98,10 +120,16 @@ form.addEventListener('submit', async event => {
     sendTimer.textContent = localize('Time left before timeout') + ' ' + time;
   }
   const timeout = setTimeout(() => controller.abort(), confirmationLimit);
+  const slow = setTimeout(() => {
+    stopWait.hidden = false;
+    showStatus('Still waiting. Stopping will show other options, but cannot cancel delivery.');
+  }, 15000);
+  stopWait.onclick = () => controller.abort();
   const clock = setInterval(updateTimer, 1000);
   updateTimer();
   sendTimer.hidden = false;
   submit.disabled = true;
+  alternatives.hidden = true;
   draft.setAttribute('aria-disabled', 'true');
   submit.textContent = localize('Sending');
   showStatus('Waiting for confirmation. Keep this screen open for up to 2 minutes.');
@@ -113,7 +141,7 @@ form.addEventListener('submit', async event => {
     if (!response.ok) {
       showStatus(response.status === 429
         ? 'Too many requests. Please try later or use your email app.'
-        : 'FormSubmit returned an error (' + response.status + '). Your message is still here.', 'error');
+        : 'Delivery unconfirmed (' + response.status + '). Your text is here. Open WhatsApp or your email app to send it manually.', 'error');
       return;
     }
     const result = await response.json();
@@ -124,14 +152,16 @@ form.addEventListener('submit', async event => {
     showStatus('Thanks! FormSubmit accepted your message for delivery.', 'success');
     if (new URLSearchParams(new FormData(form)).toString() === original) {
       form.reset();
-      draft.href = recipient;
+      updateDraft();
     }
   } catch {
-    const reason = controller.signal.aborted ? 'FormSubmit took too long to respond.' : 'Could not confirm delivery with FormSubmit.';
-    showStatus(reason + ' Your message may already be on its way. Your text is still here.', 'error');
+    showStatus('Delivery unconfirmed. Your message may already be on its way. Your text is still here.', 'error');
   } finally {
     clearInterval(clock);
     clearTimeout(timeout);
+    clearTimeout(slow);
+    stopWait.hidden = true;
+    stopWait.onclick = null;
     sendTimer.hidden = true;
     sendTimer.textContent = '';
     submit.disabled = false;

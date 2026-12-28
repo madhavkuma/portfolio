@@ -32,6 +32,11 @@ const dictionary = new Map(Object.entries({
   'Gurugram, India':'गुरुग्राम, भारत','Chat on WhatsApp ↗':'WhatsApp पर बात करें ↗',
   'Your name':'आपका नाम',Email:'ईमेल',Message:'संदेश','Send message ↗':'संदेश भेजें ↗','Open email app':'ईमेल ऐप खोलें',
   'Send via FormSubmit or review a draft in your email app.':'FormSubmit से भेजें या ईमेल ऐप में ड्राफ़्ट देखें।',
+  'Open WhatsApp ↗':'WhatsApp खोलें ↗','Copy message':'संदेश कॉपी करें','Stop waiting':'इंतज़ार बंद करें',
+  'Still waiting. Stopping will show other options, but cannot cancel delivery.':'अभी पुष्टि नहीं मिली। इंतज़ार बंद करने पर दूसरे विकल्प दिखेंगे, लेकिन भेजा गया अनुरोध रद्द नहीं होगा।',
+  'Review the draft and tap Send in your chosen app.':'ड्राफ़्ट जाँचें और अपने ऐप में भेजें दबाएँ।',
+  'Copied. Paste the message into your email or chat app.':'संदेश कॉपी हो गया। ईमेल या चैट ऐप में पेस्ट करें।',
+  'Select Copy to copy the highlighted message.':'चुना हुआ संदेश कॉपी करने के लिए कॉपी दबाएँ।',
   'Visit statistics':'विज़िट आँकड़े','Back to top ↑':'ऊपर जाएँ ↑','Ask about Madhav':'माधव के बारे में पूछें',
   'Local AI · Answers from this portfolio':'लोकल AI · इस पोर्टफोलियो से जवाब',
   'Sending':'भेज रहे हैं','Please enter a message.':'कृपया संदेश लिखें।','Time left before timeout':'शेष समय',
@@ -48,7 +53,7 @@ const hindi = () => document.documentElement.lang === 'hi';
 const say = (en,hi) => hindi() ? hi : en;
 function localize(value) {
   if (!hindi()) return value;
-  if (value.startsWith('FormSubmit returned')) return 'FormSubmit में त्रुटि आई। आपका संदेश सुरक्षित है।';
+  if (value.startsWith('Delivery unconfirmed (')) return 'संदेश भेजने की पुष्टि नहीं मिली। आपका संदेश यहीं है। WhatsApp या ईमेल ऐप खोलकर भेजें।';
   if (value.includes('Your message may already')) return 'पुष्टि नहीं मिली। संभव है संदेश पहुँच गया हो। आपका टेक्स्ट यहीं है।';
   return dictionary.get(value) || value;
 }
